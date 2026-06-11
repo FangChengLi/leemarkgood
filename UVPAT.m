@@ -95,6 +95,575 @@ if exist('settings.mat', 'file')
     end
 end
 
+% Create AO status indicator: blinks red when AO is OK, grey on failure
+handles.aoStatus = uicontrol('Parent', hObject, ...
+    'Style', 'text', ...
+    'String', '  ', ...
+    'Units', 'pixels', ...
+    'Position', [416 155 12 12], ...        % [x y width height] in pixels
+    'BackgroundColor', [0.7 0.7 0.7], ...   % start as grey (idle)
+    'ForegroundColor', [1 1 1], ...
+    'FontWeight', 'bold');
+
+% store blink state on the main figure
+setappdata(hObject, 'aoBlinkOn', false);
+
+% --- GUI lockout: prevent main UVPAT figure being used as plot target ---
+set(hObject, 'HandleVisibility', 'callback'); % only callbacks can see it
+set(hObject, 'IntegerHandle', 'off');         % it won't become figure(1), etc.
+set(hObject, 'NextPlot', 'new');              % any stray plot -> new figure
+% --- end GUI lockout ---
+
+guidata(hObject, handles);
+
+function varargout = UVPAT_OutputFcn(hObject, eventdata, handles)
+varargout{1} = handles.output;
+function edit1_Callback(hObject, eventdata, handles)
+function edit1_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit2_Callback(hObject, eventdata, handles)
+function edit2_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit3_Callback(hObject, eventdata, handles)
+function edit3_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit4_Callback(hObject, eventdata, handles)
+function edit4_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit5_Callback(hObject, eventdata, handles)
+function edit5_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit6_Callback(hObject, eventdata, handles)
+function edit6_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit7_Callback(hObject, eventdata, handles)
+function edit7_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit8_Callback(hObject, eventdata, handles)
+function edit8_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit9_Callback(hObject, eventdata, handles)
+function edit9_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit10_Callback(hObject, eventdata, handles)
+function edit10_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit11_Callback(hObject, eventdata, handles)
+function edit11_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit12_Callback(hObject, eventdata, handles)
+function edit12_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit13_Callback(hObject, eventdata, handles)
+function edit13_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit14_Callback(hObject, eventdata, handles)
+function edit14_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit15_Callback(hObject, eventdata, handles)
+function edit15_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit16_Callback(hObject, eventdata, handles)
+function edit16_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit17_Callback(hObject, eventdata, handles)
+function edit17_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit18_Callback(hObject, eventdata, handles)
+function edit18_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit19_Callback(hObject, eventdata, handles)
+function edit19_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit20_Callback(hObject, eventdata, handles)
+function edit20_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit21_Callback(hObject, eventdata, handles)
+function edit21_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit22_Callback(hObject, eventdata, handles)
+function edit22_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit23_Callback(hObject, eventdata, handles)
+function edit23_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit24_Callback(hObject, eventdata, handles)
+function edit24_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit25_Callback(hObject, eventdata, handles)
+function edit25_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit26_Callback(hObject, eventdata, handles)
+function edit26_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit27_Callback(hObject, eventdata, handles)
+function edit27_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit28_Callback(hObject, eventdata, handles)
+function edit28_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit29_Callback(hObject, eventdata, handles)
+function edit29_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit30_Callback(hObject, eventdata, handles)
+function edit30_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit31_Callback(hObject, eventdata, handles)
+function edit31_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit32_Callback(hObject, eventdata, handles)
+function edit32_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit33_Callback(hObject, eventdata, handles)
+function edit33_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit34_Callback(hObject, eventdata, handles)
+function edit34_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit35_Callback(hObject, eventdata, handles)
+function edit35_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit36_Callback(hObject, eventdata, handles)
+function edit36_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+
+function edit37_Callback(hObject, eventdata, handles)
+function edit37_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit38_Callback(hObject, eventdata, handles)
+function edit38_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit39_Callback(hObject, eventdata, handles)
+function edit39_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit40_Callback(hObject, eventdata, handles)
+function edit40_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit41_Callback(hObject, eventdata, handles)
+function edit41_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit42_Callback(hObject, eventdata, handles)
+function edit42_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit43_Callback(hObject, eventdata, handles)
+function edit43_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit44_Callback(hObject, eventdata, handles)
+function edit44_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit45_Callback(hObject, eventdata, handles)
+function edit45_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit46_Callback(hObject, eventdata, handles)
+function edit46_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit47_Callback(hObject, eventdata, handles)
+function edit47_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit48_Callback(hObject, eventdata, handles)
+function edit48_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit49_Callback(hObject, eventdata, handles)
+function edit49_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit50_Callback(hObject, eventdata, handles)
+function edit50_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit51_Callback(hObject, eventdata, handles)
+function edit51_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit52_Callback(hObject, eventdata, handles)
+function edit52_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit53_Callback(hObject, eventdata, handles)
+function edit53_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit54_Callback(hObject, eventdata, handles)
+function edit54_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit55_Callback(hObject, eventdata, handles)
+function edit55_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit56_Callback(hObject, eventdata, handles)
+function edit56_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+function edit57_Callback(hObject, eventdata, handles)
+function edit57_CreateFcn(hObject, eventdata, handles)
+if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
+    set(hObject,'BackgroundColor','white');
+end
+
+function radiobutton1_Callback(hObject, eventdata, handles)
+function radiobutton2_Callback(hObject, eventdata, handles)
+function radiobutton4_Callback(hObject, eventdata, handles)
+function radiobutton5_Callback(hObject, eventdata, handles)
+function radiobutton6_Callback(hObject, eventdata, handles)
+function radiobutton12_Callback(hObject, eventdata, handles) % pass
+function radiobutton13_Callback(hObject, eventdata, handles) % offline
+function radiobutton14_Callback(hObject, eventdata, handles)
+if get(hObject, 'Value') == 1
+    set(hObject, 'String', '>');
+else
+    set(hObject, 'String', '<');
+end
+
+function radiobutton15_Callback(hObject, eventdata, handles)
+function radiobutton16_Callback(hObject, eventdata, handles)
+if get(hObject, 'Value') == 1
+    set(hObject, 'String', '>');
+else
+    set(hObject, 'String', '<');
+end
+function radiobutton17_Callback(hObject, eventdata, handles)
+function radiobutton18_Callback(hObject, eventdata, handles)
+if get(hObject, 'Value') == 1
+    set(hObject, 'String', '>');
+else
+    set(hObject, 'String', '<');
+end
+function radiobutton19_Callback(hObject, eventdata, handles)
+function radiobutton20_Callback(hObject, eventdata, handles)
+if get(hObject, 'Value') == 1
+    set(hObject, 'String', '>');
+else
+    set(hObject, 'String', '<');
+end
+function radiobutton21_Callback(hObject, eventdata, handles)
+function radiobutton22_Callback(hObject, eventdata, handles)
+function radiobutton23_Callback(hObject, eventdata, handles)
+function radiobutton24_Callback(hObject, eventdata, handles)
+function radiobutton25_Callback(hObject, eventdata, handles)
+function radiobutton26_Callback(hObject, eventdata, handles)
+function togglebutton2_Callback(hObject, eventdata, handles)
+function togglebutton3_Callback(hObject, eventdata, handles)
+function togglebutton4_Callback(hObject, eventdata, handles)
+function togglebutton5_Callback(hObject, eventdata, handles) % save button
+function togglebutton6_Callback(hObject, eventdata, handles)
+function togglebutton7_Callback(hObject, eventdata, handles)
+function togglebutton8_Callback(hObject, eventdata, handles)
+function togglebutton9_Callback(hObject, eventdata, handles)
+function togglebutton10_Callback(hObject, eventdata, handles)
+function togglebutton11_Callback(hObject, eventdata, handles)
+function togglebutton12_Callback(hObject, eventdata, handles)
+function togglebutton13_Callback(hObject, eventdata, handles)
+% Top-right button (normally "emulate"). Dispatch by button label text so
+% even if UVPAT.fig wiring is swapped, the correct action happens.
+
+btn = lower(string(get(hObject,'String')));
+if contains(btn,"load")
+    uvpat_emuload(handles);
+elseif contains(btn,"emul")
+    uvpat_emutoggle(hObject, handles);
+else
+    % fallback: togglebutton13 is expected to be emulate
+    uvpat_emutoggle(hObject, handles);
+end
+
+function togglebutton14_Callback(hObject, eventdata, handles)
+% Top-right button (normally "load csv"). Dispatch by label text.
+
+btn = lower(string(get(hObject,'String')));
+if contains(btn,"emul")
+    uvpat_emutoggle(hObject, handles);
+elseif contains(btn,"load")
+    uvpat_emuload(handles);
+else
+    % fallback: togglebutton14 is expected to be load csv
+    uvpat_emuload(handles);
+end
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+function togglebutton1_Callback(hObject, eventdata, handles)
+closeCount = 0;
+if get(handles.togglebutton1,'Value') == 1 % I/O button
+    closeCount = 1;
+    passcount = 0;
+    Path = [get(handles.edit1,'String') '\'];
+    cd(Path);
+    daqreset;     % Clear previous DAQ sessions
+    fi = 50000;   % Hz, NI 9239 Sampling Rate 50 kHZ
+    fd = str2double(get(handles.edit48,'String')); % Hz, refresh rate, data dumping frequency
+    fd = nice125(fd);                              % snap to 1, 2, 5, or 10
+    set(handles.edit48,'String', num2str(fd));
+    fo = 10240;   % Hz, NI 9260 Output scanning Rate
+    accX = fd*2;  % accumulation times of data to be processed
+    fm = 500;     % Hz, modulating frequency of lock in
+    op360dnr  = round(fo/fm); % output channel, data points number of 360 degree phase
+    op90dnr   = round(0.25*op360dnr); % output channel, data points number of 90 degree phase
+    ip360dnr  = round(fi/fm); % input channel, data points number of 360 degree phase
+    dispdnr   = ip360dnr * 2; % data number to display in plotting
+
+    % --- Create real fig1 ---
+    handles.fig1 = figure('Name','Figure 1','WindowState','minimized');
+    set(handles.fig1,'defaultLegendAutoUpdate','off');
+    handles.ax1 = axes('Parent',handles.fig1);
+    hold(handles.ax1,'on');
+    handles.hPlot1 = plot(handles.ax1,NaN,NaN,'b');
+    handles.hPlot2 = plot(handles.ax1,NaN,NaN,'r');
+    handles.hPlot3 = plot(handles.ax1,NaN,NaN,'--b');
+    handles.hPlot4 = plot(handles.ax1,NaN,NaN,'--r');
+    hold(handles.ax1,'off');
+    xlabel(handles.ax1,'Time (s)');
+    ylabel(handles.ax1,'Intensity (a.u.)');
+    title(handles.ax1,['Data displaying ' num2str(dispdnr) ' points']);
+    legend(handles.ax1,'ch1','ch2','ch3','ch4');
+    grid(handles.ax1,'on');
+
+    handles.fig2 = figure('Name','Figure 2','WindowState','minimized'); % calibration
+
+    handles.fig3 = figure('Name','Figure 3','WindowState','minimized');
+    set(handles.fig3,'defaultLegendAutoUpdate','off');
+    handles.ax3 = axes('Parent', handles.fig3);
+    hold(handles.ax3,'on');
+    handles.hPlot11 = plot(handles.ax3,NaN,NaN,'b');
+    handles.hPlot12 = plot(handles.ax3,NaN,NaN,'r');
+    handles.hPlot13 = plot(handles.ax3,NaN,NaN,'--b');
+    handles.hPlot14 = plot(handles.ax3,NaN,NaN,'--r');
+    xlabel(handles.ax3,'Time (s)');
+    ylabel(handles.ax3,'mM');
+    title(handles.ax3,'concentration');
+    legend(handles.ax3,'ch1','ch2','ch3','ch4');
+    grid(handles.ax3,'on');
+    hold(handles.ax3,'off');
+
+    guidata(hObject,handles);
+
+    currentdatetime = datestr(datetime('now'), 'yyyy-mm-dd HH.MM.SS');
+    fidcsv1 = fopen([currentdatetime ' concentration log.csv'], 'w');
+    fidcsv2 = fopen([currentdatetime ' pass log.csv'], 'w');
+
+    global timeBuffer dataBuffer V1buffer V2buffer V3buffer V4buffer V1 V2 V3 V4 SNRV1 SNRV2 SNRV3 SNRV4;
+    timeBuffer = [];
+    dataBuffer = [];
+    V1buffer = [];
+    V2buffer = [];
+    V3buffer = [];
+    V4buffer = [];
+    V1  = [];
+    V2  = [];
+    V3  = [];
+    V4  = [];
+    SNRV1 = [];
+    SNRV2 = [];
+    SNRV3 = [];
+    SNRV4 = [];
+
+    if get(handles.radiobutton13,'Value') == 1 % offline button
+        Zled1 =    0.1523;
+        Zled2 =    0.0973;
+        Zled3 =    0.1672;
+        Zled4 =    0.1039;
+        V1 =    0.1523;
+        V2 =    0.0973;
+        V3 =    0.1672;
+        V4 =    0.1039;
+    end
+    if get(handles.radiobutton13,'Value') == 0 % not offline
+        iSession = daq.createSession('ni'); % Create AI Session (NI 9239)
+        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 0, 'Voltage');
+        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 1, 'Voltage');
+        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 2, 'Voltage');
+        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 3, 'Voltage');
+        iSession.Rate = fi;                               % sampling rate
+        iSession.IsContinuous = true;                     % Enable continuous acquisition
+        iSession.NotifyWhenDataAvailableExceeds = fi/fd;  % Collect data in fi/fd chunks
+        oSession = daq.createSession('ni');
+        o0 = addAnalogOutputChannel(oSession, 'cDAQ1Mod2', 0, 'Voltage');
+        o1 = addAnalogOutputChannel(oSession, 'cDAQ1Mod2', 1, 'Voltage');
+        o2 = addAnalogOutputChannel(oSession, 'cDAQ1Mod3', 0, 'Voltage');
+        o3 = addAnalogOutputChannel(oSession, 'cDAQ1Mod3', 1, 'Voltage');
+        oSession.Rate = fo;                 % Set output scan rate
+        oSession.IsContinuous = true;       % Set AO to continuous mode
+
+        % Initialize NI-DAQ error monitor for the AO session
+        oSession.UserData.errFlag = false;
+        oSession.UserData.errMsg  = '';
+
+        % Listener that fires if NI-DAQmx reports an error on this session.
+        if ~exist('ohError','var') || isempty(ohError) || ~isvalid(ohError)
+            ohError = addlistener(oSession, 'ErrorOccurred', ...
+                @(src,ev) handleDaqError(src, ev));
+        end
+    end
+    t_o       = (1/fo:1/fo:256*op360dnr/fo)'; % at least 5120 points
+    [tR, tC]  = size(t_o);              % tR = 5120, tC = 1
+    azero     = zeros(tR, tC);
+    odatazero = [azero azero azero azero]; % zero output
+    calx = [];
+    caly = [];
+    pc = [];
+    pl = [];
+    V = [];
+    mM = [];
+    maxAbs = [];
+    CLED1 = [];
+    CLED2 = [];
+    CLED3 = [];
+    CLED4 = [];
+    PLED1 = [];
+    PLED2 = [];
+    PLED3 = [];
+    PLED4 = [];
+    tCLED = [];
+    ch1True = 0;
+    ch2True = 0;
+    ch3True = 0;
+    ch4True = 0;
+
+    if exist('settings.mat', 'file')
+        S = load('settings.mat');
+        if isfield(S, 'pcLED1')
+            pcLED1 = S.pcLED1;
+        end
+        if isfield(S, 'plLED1')
+            plLED1 = S.plLED1;
+        end
+        if isfield(S, 'MaxLED1')
+            MaxLED1 = S.MaxLED1;
+        end
+        if isfield(S, 'pcLED2')
+            pcLED2 = S.pcLED2;
+        end
+        if isfield(S, 'plLED2')
+            plLED2 = S.plLED2;
+        end
+        if isfield(S, 'MaxLED2')
+            MaxLED2 = S.MaxLED2;
+        end
+        if isfield(S, 'pcLED3')
+            pcLED3 = S.pcLED3;
+        end
+        if isfield(S, 'plLED3')
+            plLED3 = S.plLED3;
+        end
+        if isfield(S, 'MaxLED3')
+            MaxLED3 = S.MaxLED3;
+        end
+        if isfield(S, 'pcLED4')
+            pcLED4 = S.pcLED4;
+        end
+        if isfield(S, 'plLED4')
+            plLED4 = S.plLED4;
+        end
+        if isfield(S, 'MaxLED4')
+            MaxLED4 = S.MaxLED4;
+        end
+    end
+end
+
 while get(handles.togglebutton1,'Value') == 1 % I/O button
     drawnow limitrate
 
@@ -1187,572 +1756,3 @@ function y = nice125(x)
 candidates = [1 2 5 10];
 [~, idx] = min(abs(x - candidates));
 y = candidates(idx);
-
-% Create AO status indicator: blinks red when AO is OK, grey on failure
-handles.aoStatus = uicontrol('Parent', hObject, ...
-    'Style', 'text', ...
-    'String', '  ', ...
-    'Units', 'pixels', ...
-    'Position', [416 155 12 12], ...        % [x y width height] in pixels
-    'BackgroundColor', [0.7 0.7 0.7], ...   % start as grey (idle)
-    'ForegroundColor', [1 1 1], ...
-    'FontWeight', 'bold');
-
-% store blink state on the main figure
-setappdata(hObject, 'aoBlinkOn', false);
-
-% --- GUI lockout: prevent main UVPAT figure being used as plot target ---
-set(hObject, 'HandleVisibility', 'callback'); % only callbacks can see it
-set(hObject, 'IntegerHandle', 'off');         % it won't become figure(1), etc.
-set(hObject, 'NextPlot', 'new');              % any stray plot -> new figure
-% --- end GUI lockout ---
-
-guidata(hObject, handles);
-
-function varargout = UVPAT_OutputFcn(hObject, eventdata, handles)
-varargout{1} = handles.output;
-function edit1_Callback(hObject, eventdata, handles)
-function edit1_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit2_Callback(hObject, eventdata, handles)
-function edit2_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit3_Callback(hObject, eventdata, handles)
-function edit3_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit4_Callback(hObject, eventdata, handles)
-function edit4_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit5_Callback(hObject, eventdata, handles)
-function edit5_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit6_Callback(hObject, eventdata, handles)
-function edit6_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit7_Callback(hObject, eventdata, handles)
-function edit7_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit8_Callback(hObject, eventdata, handles)
-function edit8_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit9_Callback(hObject, eventdata, handles)
-function edit9_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit10_Callback(hObject, eventdata, handles)
-function edit10_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit11_Callback(hObject, eventdata, handles)
-function edit11_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit12_Callback(hObject, eventdata, handles)
-function edit12_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit13_Callback(hObject, eventdata, handles)
-function edit13_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit14_Callback(hObject, eventdata, handles)
-function edit14_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit15_Callback(hObject, eventdata, handles)
-function edit15_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit16_Callback(hObject, eventdata, handles)
-function edit16_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit17_Callback(hObject, eventdata, handles)
-function edit17_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit18_Callback(hObject, eventdata, handles)
-function edit18_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit19_Callback(hObject, eventdata, handles)
-function edit19_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit20_Callback(hObject, eventdata, handles)
-function edit20_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit21_Callback(hObject, eventdata, handles)
-function edit21_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit22_Callback(hObject, eventdata, handles)
-function edit22_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit23_Callback(hObject, eventdata, handles)
-function edit23_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit24_Callback(hObject, eventdata, handles)
-function edit24_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit25_Callback(hObject, eventdata, handles)
-function edit25_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit26_Callback(hObject, eventdata, handles)
-function edit26_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit27_Callback(hObject, eventdata, handles)
-function edit27_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit28_Callback(hObject, eventdata, handles)
-function edit28_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit29_Callback(hObject, eventdata, handles)
-function edit29_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit30_Callback(hObject, eventdata, handles)
-function edit30_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit31_Callback(hObject, eventdata, handles)
-function edit31_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit32_Callback(hObject, eventdata, handles)
-function edit32_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit33_Callback(hObject, eventdata, handles)
-function edit33_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit34_Callback(hObject, eventdata, handles)
-function edit34_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit35_Callback(hObject, eventdata, handles)
-function edit35_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit36_Callback(hObject, eventdata, handles)
-function edit36_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-
-function edit37_Callback(hObject, eventdata, handles)
-function edit37_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit38_Callback(hObject, eventdata, handles)
-function edit38_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit39_Callback(hObject, eventdata, handles)
-function edit39_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit40_Callback(hObject, eventdata, handles)
-function edit40_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit41_Callback(hObject, eventdata, handles)
-function edit41_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit42_Callback(hObject, eventdata, handles)
-function edit42_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit43_Callback(hObject, eventdata, handles)
-function edit43_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit44_Callback(hObject, eventdata, handles)
-function edit44_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit45_Callback(hObject, eventdata, handles)
-function edit45_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit46_Callback(hObject, eventdata, handles)
-function edit46_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit47_Callback(hObject, eventdata, handles)
-function edit47_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit48_Callback(hObject, eventdata, handles)
-function edit48_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit49_Callback(hObject, eventdata, handles)
-function edit49_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit50_Callback(hObject, eventdata, handles)
-function edit50_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit51_Callback(hObject, eventdata, handles)
-function edit51_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit52_Callback(hObject, eventdata, handles)
-function edit52_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit53_Callback(hObject, eventdata, handles)
-function edit53_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit54_Callback(hObject, eventdata, handles)
-function edit54_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit55_Callback(hObject, eventdata, handles)
-function edit55_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit56_Callback(hObject, eventdata, handles)
-function edit56_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-function edit57_Callback(hObject, eventdata, handles)
-function edit57_CreateFcn(hObject, eventdata, handles)
-if ispc && isequal(get(hObject,'BackgroundColor'), get(0,'defaultUicontrolBackgroundColor'))
-    set(hObject,'BackgroundColor','white');
-end
-
-function radiobutton1_Callback(hObject, eventdata, handles)
-function radiobutton2_Callback(hObject, eventdata, handles)
-function radiobutton4_Callback(hObject, eventdata, handles)
-function radiobutton5_Callback(hObject, eventdata, handles)
-function radiobutton6_Callback(hObject, eventdata, handles)
-function radiobutton12_Callback(hObject, eventdata, handles) % pass
-function radiobutton13_Callback(hObject, eventdata, handles) % offline
-function radiobutton14_Callback(hObject, eventdata, handles)
-if get(hObject, 'Value') == 1
-    set(hObject, 'String', '>');
-else
-    set(hObject, 'String', '<');
-end
-
-function radiobutton15_Callback(hObject, eventdata, handles)
-function radiobutton16_Callback(hObject, eventdata, handles)
-if get(hObject, 'Value') == 1
-    set(hObject, 'String', '>');
-else
-    set(hObject, 'String', '<');
-end
-function radiobutton17_Callback(hObject, eventdata, handles)
-function radiobutton18_Callback(hObject, eventdata, handles)
-if get(hObject, 'Value') == 1
-    set(hObject, 'String', '>');
-else
-    set(hObject, 'String', '<');
-end
-function radiobutton19_Callback(hObject, eventdata, handles)
-function radiobutton20_Callback(hObject, eventdata, handles)
-if get(hObject, 'Value') == 1
-    set(hObject, 'String', '>');
-else
-    set(hObject, 'String', '<');
-end
-function radiobutton21_Callback(hObject, eventdata, handles)
-function radiobutton22_Callback(hObject, eventdata, handles)
-function radiobutton23_Callback(hObject, eventdata, handles)
-function radiobutton24_Callback(hObject, eventdata, handles)
-function radiobutton25_Callback(hObject, eventdata, handles)
-function radiobutton26_Callback(hObject, eventdata, handles)
-function togglebutton2_Callback(hObject, eventdata, handles)
-function togglebutton3_Callback(hObject, eventdata, handles)
-function togglebutton4_Callback(hObject, eventdata, handles)
-function togglebutton5_Callback(hObject, eventdata, handles) % save button
-function togglebutton6_Callback(hObject, eventdata, handles)
-function togglebutton7_Callback(hObject, eventdata, handles)
-function togglebutton8_Callback(hObject, eventdata, handles)
-function togglebutton9_Callback(hObject, eventdata, handles)
-function togglebutton10_Callback(hObject, eventdata, handles)
-function togglebutton11_Callback(hObject, eventdata, handles)
-function togglebutton12_Callback(hObject, eventdata, handles)
-function togglebutton13_Callback(hObject, eventdata, handles)
-% Top-right button (normally "emulate"). Dispatch by button label text so
-% even if UVPAT.fig wiring is swapped, the correct action happens.
-
-btn = lower(string(get(hObject,'String')));
-if contains(btn,"load")
-    uvpat_emuload(handles);
-elseif contains(btn,"emul")
-    uvpat_emutoggle(hObject, handles);
-else
-    % fallback: togglebutton13 is expected to be emulate
-    uvpat_emutoggle(hObject, handles);
-end
-
-function togglebutton14_Callback(hObject, eventdata, handles)
-% Top-right button (normally "load csv"). Dispatch by label text.
-
-btn = lower(string(get(hObject,'String')));
-if contains(btn,"emul")
-    uvpat_emutoggle(hObject, handles);
-elseif contains(btn,"load")
-    uvpat_emuload(handles);
-else
-    % fallback: togglebutton14 is expected to be load csv
-    uvpat_emuload(handles);
-end
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-function togglebutton1_Callback(hObject, eventdata, handles)
-closeCount = 0;
-if get(handles.togglebutton1,'Value') == 1 % I/O button
-    closeCount = 1;
-    passcount = 0;
-    Path = [get(handles.edit1,'String') '\'];
-    cd(Path);
-    daqreset;     % Clear previous DAQ sessions
-    fi = 50000;   % Hz, NI 9239 Sampling Rate 50 kHZ
-    fd = str2double(get(handles.edit48,'String')); % Hz, refresh rate, data dumping frequency
-    fd = nice125(fd);                              % snap to 1, 2, 5, or 10
-    set(handles.edit48,'String', num2str(fd));
-    fo = 10240;   % Hz, NI 9260 Output scanning Rate
-    accX = fd*2;  % accumulation times of data to be processed
-    fm = 500;     % Hz, modulating frequency of lock in
-    op360dnr  = round(fo/fm); % output channel, data points number of 360 degree phase
-    op90dnr   = round(0.25*op360dnr); % output channel, data points number of 90 degree phase
-    ip360dnr  = round(fi/fm); % input channel, data points number of 360 degree phase
-    dispdnr   = ip360dnr * 2; % data number to display in plotting
-
-    % --- Create real fig1 ---
-    handles.fig1 = figure('Name','Figure 1','WindowState','minimized');
-    set(handles.fig1,'defaultLegendAutoUpdate','off');
-    handles.ax1 = axes('Parent',handles.fig1);
-    hold(handles.ax1,'on');
-    handles.hPlot1 = plot(handles.ax1,NaN,NaN,'b');
-    handles.hPlot2 = plot(handles.ax1,NaN,NaN,'r');
-    handles.hPlot3 = plot(handles.ax1,NaN,NaN,'--b');
-    handles.hPlot4 = plot(handles.ax1,NaN,NaN,'--r');
-    hold(handles.ax1,'off');
-    xlabel(handles.ax1,'Time (s)');
-    ylabel(handles.ax1,'Intensity (a.u.)');
-    title(handles.ax1,['Data displaying ' num2str(dispdnr) ' points']);
-    legend(handles.ax1,'ch1','ch2','ch3','ch4');
-    grid(handles.ax1,'on');
-
-    handles.fig2 = figure('Name','Figure 2','WindowState','minimized'); % calibration
-
-    handles.fig3 = figure('Name','Figure 3','WindowState','minimized');
-    set(handles.fig3,'defaultLegendAutoUpdate','off');
-    handles.ax3 = axes('Parent', handles.fig3);
-    hold(handles.ax3,'on');
-    handles.hPlot11 = plot(handles.ax3,NaN,NaN,'b');
-    handles.hPlot12 = plot(handles.ax3,NaN,NaN,'r');
-    handles.hPlot13 = plot(handles.ax3,NaN,NaN,'--b');
-    handles.hPlot14 = plot(handles.ax3,NaN,NaN,'--r');
-    xlabel(handles.ax3,'Time (s)');
-    ylabel(handles.ax3,'mM');
-    title(handles.ax3,'concentration');
-    legend(handles.ax3,'ch1','ch2','ch3','ch4');
-    grid(handles.ax3,'on');
-    hold(handles.ax3,'off');
-
-    guidata(hObject,handles);
-
-    currentdatetime = datestr(datetime('now'), 'yyyy-mm-dd HH.MM.SS');
-    fidcsv1 = fopen([currentdatetime ' concentration log.csv'], 'w');
-    fidcsv2 = fopen([currentdatetime ' pass log.csv'], 'w');
-
-    global timeBuffer dataBuffer V1buffer V2buffer V3buffer V4buffer V1 V2 V3 V4 SNRV1 SNRV2 SNRV3 SNRV4;
-    timeBuffer = [];
-    dataBuffer = [];
-    V1buffer = [];
-    V2buffer = [];
-    V3buffer = [];
-    V4buffer = [];
-    V1  = [];
-    V2  = [];
-    V3  = [];
-    V4  = [];
-    SNRV1 = [];
-    SNRV2 = [];
-    SNRV3 = [];
-    SNRV4 = [];
-
-    if get(handles.radiobutton13,'Value') == 1 % offline button
-        Zled1 =    0.1523;
-        Zled2 =    0.0973;
-        Zled3 =    0.1672;
-        Zled4 =    0.1039;
-        V1 =    0.1523;
-        V2 =    0.0973;
-        V3 =    0.1672;
-        V4 =    0.1039;
-    end
-    if get(handles.radiobutton13,'Value') == 0 % not offline
-        iSession = daq.createSession('ni'); % Create AI Session (NI 9239)
-        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 0, 'Voltage');
-        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 1, 'Voltage');
-        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 2, 'Voltage');
-        addAnalogInputChannel(iSession, 'cDAQ1Mod1', 3, 'Voltage');
-        iSession.Rate = fi;                               % sampling rate
-        iSession.IsContinuous = true;                     % Enable continuous acquisition
-        iSession.NotifyWhenDataAvailableExceeds = fi/fd;  % Collect data in fi/fd chunks
-        oSession = daq.createSession('ni');
-        o0 = addAnalogOutputChannel(oSession, 'cDAQ1Mod2', 0, 'Voltage');
-        o1 = addAnalogOutputChannel(oSession, 'cDAQ1Mod2', 1, 'Voltage');
-        o2 = addAnalogOutputChannel(oSession, 'cDAQ1Mod3', 0, 'Voltage');
-        o3 = addAnalogOutputChannel(oSession, 'cDAQ1Mod3', 1, 'Voltage');
-        oSession.Rate = fo;                 % Set output scan rate
-        oSession.IsContinuous = true;       % Set AO to continuous mode
-
-        % Initialize NI-DAQ error monitor for the AO session
-        oSession.UserData.errFlag = false;
-        oSession.UserData.errMsg  = '';
-
-        % Listener that fires if NI-DAQmx reports an error on this session.
-        if ~exist('ohError','var') || isempty(ohError) || ~isvalid(ohError)
-            ohError = addlistener(oSession, 'ErrorOccurred', ...
-                @(src,ev) handleDaqError(src, ev));
-        end
-    end
-    t_o       = (1/fo:1/fo:256*op360dnr/fo)'; % at least 5120 points
-    [tR, tC]  = size(t_o);              % tR = 5120, tC = 1
-    azero     = zeros(tR, tC);
-    odatazero = [azero azero azero azero]; % zero output
-    calx = [];
-    caly = [];
-    pc = [];
-    pl = [];
-    V = [];
-    mM = [];
-    maxAbs = [];
-    CLED1 = [];
-    CLED2 = [];
-    CLED3 = [];
-    CLED4 = [];
-    PLED1 = [];
-    PLED2 = [];
-    PLED3 = [];
-    PLED4 = [];
-    tCLED = [];
-    ch1True = 0;
-    ch2True = 0;
-    ch3True = 0;
-    ch4True = 0;
-
-    if exist('settings.mat', 'file')
-        S = load('settings.mat');
-        if isfield(S, 'pcLED1')
-            pcLED1 = S.pcLED1;
-        end
-        if isfield(S, 'plLED1')
-            plLED1 = S.plLED1;
-        end
-        if isfield(S, 'MaxLED1')
-            MaxLED1 = S.MaxLED1;
-        end
-        if isfield(S, 'pcLED2')
-            pcLED2 = S.pcLED2;
-        end
-        if isfield(S, 'plLED2')
-            plLED2 = S.plLED2;
-        end
-        if isfield(S, 'MaxLED2')
-            MaxLED2 = S.MaxLED2;
-        end
-        if isfield(S, 'pcLED3')
-            pcLED3 = S.pcLED3;
-        end
-        if isfield(S, 'plLED3')
-            plLED3 = S.plLED3;
-        end
-        if isfield(S, 'MaxLED3')
-            MaxLED3 = S.MaxLED3;
-        end
-        if isfield(S, 'pcLED4')
-            pcLED4 = S.pcLED4;
-        end
-        if isfield(S, 'plLED4')
-            plLED4 = S.plLED4;
-        end
-        if isfield(S, 'MaxLED4')
-            MaxLED4 = S.MaxLED4;
-        end
-    end
-end
